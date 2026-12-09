@@ -16,5 +16,14 @@ resource "aws_pinpointsmsvoicev2_phone_number" "pinpointsmsvoicev2_phone_numbers
   two_way_channel_enabled       = each.value.two_way_channel_enabled
   two_way_channel_role          = each.value.two_way_channel_role
   wait_for_active               = each.value.wait_for_active
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
